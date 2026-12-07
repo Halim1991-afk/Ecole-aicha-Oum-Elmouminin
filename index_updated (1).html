@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#11141d">
+<title>مرحبا بك في المدرسة الابتدائية عائشة أم المؤمنين - بوسمغون</title>
+<style>
+:root{color-scheme:dark;--bg:#11141d;--panel:#191f2c;--green:#50c49d;--muted:#aeb4c2;--line:#303847}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:#f5f6fa;font-family:Tahoma,Arial,sans-serif}
+main{width:min(100% - 32px,680px);margin:auto;padding:76px 0 40px}
+h1{margin:0 0 28px;color:var(--green);font-size:clamp(29px,7vw,46px);font-weight:800;line-height:1.8}
+.intro{margin:0 0 36px;color:var(--muted);font-size:clamp(18px,4vw,25px);line-height:1.9}
+.panel{border:1px solid var(--line);border-top:7px solid var(--green);border-radius:26px;padding:42px 30px 48px;background:var(--panel);box-shadow:0 16px 40px #0002}
+button{width:100%;min-height:68px;border:0;border-radius:18px;background:var(--green);color:white;font:700 23px Tahoma,Arial,sans-serif;cursor:pointer;padding:14px}
+button:disabled{opacity:.65;cursor:wait}
+.g{display:inline-grid;place-items:center;width:27px;height:27px;margin-left:10px;border-radius:50%;background:white;color:#4285f4;font:bold 20px Arial;vertical-align:middle}
+#status{min-height:28px;margin:20px 0 0;color:var(--muted);line-height:1.7;text-align:center}
+#account{display:none;margin-top:22px;padding:20px;border:1px solid var(--line);border-radius:18px;text-align:center}
+#account img{width:64px;height:64px;border-radius:50%}
+#account p{color:var(--muted);overflow-wrap:anywhere}
+#signout{margin-top:16px;background:#303847;font-size:18px}
+footer{color:#727b8d;text-align:center;margin-top:30px;font-size:13px}
+@media(max-width:480px){main{padding-top:55px}.panel{padding:32px 20px 38px}}
+</style>
+</head>
+<body>
+<main>
+<h1>مرحبا بك في المدرسة الابتدائية عائشة أم المؤمنين - بوسمغون</h1>
+<p class="intro">سجّل الدخول بحساب جوجل للوصول إلى فضائك المدرسي.</p>
+<section class="panel" aria-label="تسجيل الدخول">
+<button id="login" type="button"><span class="g">G</span>الدخول بحساب جوجل</button>
+<p id="status" role="status">يرجى تسجيل الدخول بحساب Google.</p>
+<div id="account">
+<img id="avatar" alt="" hidden>
+<h2 id="displayName">مرحباً بك</h2>
+<p id="email"></p>
+<p>تم تسجيل الدخول بنجاح. سيتم تجهيز فضاء المدرسة في الخطوة التالية.</p>
+<button id="signout" type="button">تسجيل الخروج</button>
+</div>
+</section>
+<footer>المدرسة الابتدائية عائشة أم المؤمنين - بوسمغون</footer>
+</main>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+
+const firebaseConfig={
+ apiKey:"AIzaSyB2ZIvoRSTxV0oGA41um_0FDFx6zYlXR0o",
+ authDomain:"ecole-primaire-aicha-o.firebaseapp.com",
+ projectId:"ecole-primaire-aicha-o",
+ storageBucket:"ecole-primaire-aicha-o.firebasestorage.app",
+ messagingSenderId:"1085054803768",
+ appId:"1:1085054803768:web:8911e70d61f5288424ebcd",
+ measurementId:"G-FWNE6BWSHY"
+};
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const provider=new GoogleAuthProvider();
+provider.setCustomParameters({prompt:"select_account"});
+
+const login=document.getElementById("login");
+const status=document.getElementById("status");
+const account=document.getElementById("account");
+
+login.addEventListener("click",async()=>{
+ login.disabled=true;
+ status.textContent="جارٍ فتح نافذة تسجيل الدخول...";
+ try{await signInWithPopup(auth,provider)}
+ catch(e){
+  console.error(e);
+  const messages={
+   "auth/unauthorized-domain":"هذا النطاق غير مصرح به في Firebase. أضفه من Authentication ثم Settings ثم Authorized domains.",
+   "auth/popup-blocked":"المتصفح منع النافذة المنبثقة. اسمح بالنوافذ المنبثقة أو جرّب Chrome.",
+   "auth/popup-closed-by-user":"أُغلقت نافذة الدخول قبل إكمالها.",
+   "auth/network-request-failed":"تحقق من اتصال الإنترنت ثم أعد المحاولة."
+  };
+  status.textContent=messages[e.code]||("تعذّر تسجيل الدخول: "+e.message);
+ }finally{login.disabled=false}
+});
+
+document.getElementById("signout").addEventListener("click",async()=>{
+ try{await signOut(auth);status.textContent="تم تسجيل الخروج."}
+ catch(e){status.textContent="تعذّر تسجيل الخروج."}
+});
+
+onAuthStateChanged(auth,user=>{
+ if(user){
+  login.hidden=true;
+  account.style.display="block";
+  document.getElementById("displayName").textContent=user.displayName||"مرحباً بك";
+  document.getElementById("email").textContent=user.email||"";
+  const avatar=document.getElementById("avatar");
+  if(user.photoURL){avatar.src=user.photoURL;avatar.hidden=false}
+  else{avatar.hidden=true}
+  status.textContent="تم تسجيل الدخول بحساب Google.";
+ }else{
+  login.hidden=false;
+  account.style.display="none";
+  status.textContent="يرجى تسجيل الدخول بحساب Google.";
+ }
+});
+</script>
+</body>
+</html>
