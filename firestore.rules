@@ -1,0 +1,92 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+    function adminEmail() {
+      return signedIn() && request.auth.token.email in [
+        "halimazizi91@gmail.com",
+        "halimazizi38@gmail.com"
+      ];
+    }
+    function userDocExists() {
+      return signedIn() &&
+        exists(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+    function role() {
+      return userDocExists()
+        ? get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role
+        : "pending";
+    }
+    function isAdmin() {
+      return adminEmail() || (userDocExists() && role() == "admin");
+    }
+    function isStaff() {
+      return isAdmin() || (userDocExists() && role() == "teacher");
+    }
+    function ownEmail() {
+      return signedIn() && request.auth.token.email != null
+        ? request.auth.token.email.lower()
+        : "";
+    }
+
+    match /users/{uid} {
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.email == ownEmail()
+        && (
+          request.resource.data.role == "pending" ||
+          (adminEmail() && request.resource.data.role == "admin")
+        );
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow update: if isAdmin() ||
+        (signedIn() && request.auth.uid == uid
+          && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(["name", "photoURL"]));
+      allow delete: if isAdmin();
+      allow list: if isAdmin();
+    }
+
+    match /classes/{classId} {
+      allow read: if signedIn();
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /students/{studentId} {
+      allow read: if isStaff()
+        || (signedIn() && (
+          resource.data.parentEmail == ownEmail() ||
+          resource.data.studentEmail == ownEmail()
+        ));
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /announcements/{announcementId} {
+      allow read: if signedIn();
+      allow create: if isStaff();
+      allow update, delete: if isAdmin() ||
+        (userDocExists() && role() == "teacher"
+          && resource.data.authorUid == request.auth.uid);
+    }
+
+    match /attendance/{recordId} {
+      allow read: if isStaff() ||
+        (signedIn() && (
+          resource.data.parentEmail == ownEmail() ||
+          resource.data.studentEmail == ownEmail()
+        ));
+      allow create, update: if isStaff();
+      allow delete: if isAdmin();
+    }
+
+    match /grades/{gradeId} {
+      allow read: if isStaff() ||
+        (signedIn() && (
+          resource.data.parentEmail == ownEmail() ||
+          resource.data.studentEmail == ownEmail()
+        ));
+      allow create, update: if isStaff();
+      allow delete: if isAdmin();
+    }
+  }
+}
