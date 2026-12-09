@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111722">
+<title>المدرسة الابتدائية عائشة أم المؤمنين - بوسمغون</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#10151e;--panel:#192230;--panel2:#202c3b;--line:#303d4e;--green:#4fc49c;--green2:#35a982;--txt:#f5f7fb;--muted:#aeb8c7;--red:#e47777;--amber:#e6b65c}
+*{box-sizing:border-box}html{font-family:"IBM Plex Sans Arabic","Noto Sans Arabic",Tahoma,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}body{margin:0;background:var(--bg);color:var(--txt);font-family:inherit;min-height:100vh}button,input,select,textarea{font:inherit}button{cursor:pointer}
+.wrap{width:min(1120px,calc(100% - 28px));margin:auto}.hidden{display:none!important}
+header{padding:25px 0 18px;border-bottom:1px solid var(--line);background:linear-gradient(135deg,#151e2a,#10151e)}.brand{display:flex;align-items:center;gap:14px}.logo{width:54px;height:54px;border-radius:17px;background:linear-gradient(145deg,var(--green),#2d8d78);display:grid;place-items:center;color:#062b25;font-size:27px;font-weight:700;box-shadow:0 8px 25px #0003}.brand h1{font-size:clamp(19px,4vw,29px);margin:0;font-weight:700;line-height:1.5}.brand p{margin:3px 0 0;color:var(--muted);font-size:14px}
+main{padding:28px 0 55px}.welcome{max-width:720px;margin:8vh auto 0}.welcome h2{color:var(--green);font-size:clamp(27px,6vw,43px);line-height:1.7;margin:0 0 12px}.lead{font-size:19px;color:var(--muted);line-height:1.9;margin:0 0 28px}.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 18px 45px #0002}.loginbox{border-top:6px solid var(--green);padding:38px 28px;text-align:center}.btn{border:0;border-radius:13px;padding:13px 19px;background:var(--green);color:#082c25;font-weight:700;transition:.15s}.btn:hover{background:#6ad5b1;transform:translateY(-1px)}.btn.secondary{background:#303d4e;color:var(--txt)}.btn.danger{background:#5a3038;color:#ffe5e5}.btn.small{padding:8px 12px;font-size:14px}.btn.block{width:100%;font-size:19px}.google{display:inline-grid;place-items:center;width:25px;height:25px;background:#fff;border-radius:50%;color:#4285f4;font:bold 18px Arial;margin-left:9px}
+.notice{padding:13px 15px;border-radius:12px;background:#253446;color:#d9e4f1;margin:14px 0;line-height:1.8}.notice.error{background:#452b32;color:#ffdfe2}.notice.success{background:#173b34;color:#c7f8e6}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:22px}.userbox{display:flex;align-items:center;gap:12px}.avatar{width:46px;height:46px;border-radius:50%;object-fit:cover;background:#334}.userbox strong{display:block}.userbox small{color:var(--muted);overflow-wrap:anywhere}.rolepill{display:inline-block;background:#21483e;color:#9ce8ce;padding:4px 10px;border-radius:30px;font-size:12px;margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}.col-12{grid-column:span 12}.col-8{grid-column:span 8}.col-6{grid-column:span 6}.col-4{grid-column:span 4}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:17px}.stat span{color:var(--muted);font-size:13px}.stat b{display:block;font-size:27px;color:var(--green);margin-top:5px}
+h2.section{font-size:20px;margin:0 0 17px}h3{font-size:17px;margin:0 0 12px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}.tab{background:#202a38;color:var(--muted);border:1px solid var(--line);padding:9px 15px;border-radius:11px}.tab.active{background:#21483e;color:#b8f4df;border-color:#397c68}
+.field{display:flex;flex-direction:column;gap:7px;margin-bottom:13px}.field label{color:var(--muted);font-size:14px}.field input,.field select,.field textarea{width:100%;background:#101722;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:11px 12px;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--green)}.field textarea{min-height:92px;resize:vertical}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 13px}.formgrid .wide{grid-column:1/-1}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:13px}table{width:100%;border-collapse:collapse;min-width:520px}th,td{text-align:right;padding:12px;border-bottom:1px solid var(--line);font-size:14px}th{background:#202b3a;color:#cbd5e2;font-weight:600}td{color:#e8edf4}tr:last-child td{border-bottom:0}
+.item{padding:14px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.item p{color:var(--muted);line-height:1.8;margin:5px 0}.muted{color:var(--muted)}.empty{padding:25px;text-align:center;color:var(--muted);background:#141c27;border-radius:13px;line-height:1.8}
+.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.inline-select{background:#101722;color:var(--txt);border:1px solid var(--line);border-radius:9px;padding:7px}
+footer{text-align:center;color:#778395;padding:20px 0 30px;font-size:13px}
+@media(max-width:760px){.col-8,.col-6,.col-4{grid-column:span 12}.stats{grid-template-columns:repeat(2,1fr)}main{padding-top:20px}.card{padding:18px}.welcome{margin-top:5vh}.loginbox{padding:30px 18px}}
+</style>
+</head>
+<body>
+<header><div class="wrap brand"><div class="logo">ع</div><div><h1>المدرسة الابتدائية عائشة أم المؤمنين</h1><p>بوسمغون · المنصة الرقمية للمؤسسة</p></div></div></header>
+<main class="wrap">
+<section id="loginView" class="welcome">
+  <h2>مرحباً بكم في فضاء المدرسة</h2>
+  <p class="lead">منصة رقمية للتواصل ومتابعة الحياة المدرسية، مخصصة للإدارة والمعلمين والأولياء والتلاميذ.</p>
+  <div class="card loginbox">
+    <button class="btn block" id="loginBtn"><span class="google">G</span> تسجيل الدخول بحساب Google</button>
+    <div id="loginMessage" aria-live="polite"></div>
+  </div>
+</section>
+<section id="appView" class="hidden">
+  <div class="topbar">
+    <div class="userbox"><img id="userPhoto" class="avatar" alt=""><div><strong id="userName"></strong><small id="userEmail"></small><div><span id="userRole" class="rolepill"></span></div></div></div>
+    <button class="btn secondary" id="logoutBtn">تسجيل الخروج</button>
+  </div>
+  <div id="pendingView" class="card hidden"><h2 class="section">حسابك قيد المراجعة</h2><p class="muted">تم تسجيل دخولك بنجاح. يرجى انتظار تفعيل حسابك وتحديد صفتك من طرف إدارة المؤسسة.</p></div>
+  <div id="dashboard" class="hidden">
+    <div id="stats" class="stats"></div>
+    <nav id="tabs" class="tabs"></nav>
+    <div id="panel"></div>
+  </div>
+</section>
+</main>
+<footer class="wrap">المدرسة الابتدائية عائشة أم المؤمنين - بوسمغون</footer>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+import {getFirestore,collection,doc,getDoc,getDocs,setDoc,addDoc,updateDoc,deleteDoc,query,where,orderBy,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+const firebaseConfig={
+ apiKey:"AIzaSyB2ZIvoRSTxV0oGA41um_0FDFx6zYlXR0o",
+ authDomain:"ecole-primaire-aicha-o.firebaseapp.com",
+ projectId:"ecole-primaire-aicha-o",
+ storageBucket:"ecole-primaire-aicha-o.firebasestorage.app",
+ messagingSenderId:"1085054803768",
+ appId:"1:1085054803768:web:8911e70d61f5288424ebcd",
+ measurementId:"G-FWNE6BWSHY"
+};
+const ADMIN_EMAILS=["halimazizi91@gmail.com","halimazizi38@gmail.com"];
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),provider=new GoogleAuthProvider();
+provider.setCustomParameters({prompt:"select_account"});
+const $=id=>document.getElementById(id);
+let currentUser=null,currentProfile=null,activeTab="home",cache={users:[],classes:[],students:[],announcements:[],attendance:[],grades:[]};
+const roleNames={admin:"مدير المنصة",teacher:"معلم",parent:"وليّ",student:"تلميذ",pending:"بانتظار التفعيل"};
+const say=(msg,type="")=>{ $("loginMessage").innerHTML=msg?`<div class="notice ${type}">${esc(msg)}</div>`:""; };
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=d=>{try{return d?.toDate?d.toDate().toLocaleDateString("ar-DZ"): "—"}catch{return "—"}};
+const isAdminEmail=email=>ADMIN_EMAILS.includes((email||"").toLowerCase());
+async function getRows(name,filters=[]){let q=collection(db,name);for(const [field,op,value] of filters)q=query(q,where(field,op,value));const snap=await getDocs(q);return snap.docs.map(x=>({id:x.id,...x.data()}))}
+async function loadData(){
+ const role=currentProfile.role,email=(currentUser.email||"").toLowerCase();
+ if(role==="admin"){[cache.users,cache.classes,cache.students,cache.announcements,cache.attendance,cache.grades]=await Promise.all([getRows("users"),getRows("classes"),getRows("students"),getRows("announcements"),getRows("attendance"),getRows("grades")]);}
+ else if(role==="teacher"){
+  [cache.classes,cache.students,cache.announcements,cache.attendance,cache.grades]=await Promise.all([
+   getRows("classes",[["teacherEmail","==",email]]),getRows("students",[["teacherEmail","==",email]]),
+   getRows("announcements"),getRows("attendance",[["teacherEmail","==",email]]),getRows("grades",[["teacherEmail","==",email]])
+  ]);
+ }
+ else {
+  const key=role==="parent"?"parentEmail":"studentEmail";
+  [cache.students,cache.announcements,cache.attendance,cache.grades]=await Promise.all([
+   getRows("students",[[key,"==",email]]),getRows("announcements"),getRows("attendance",[[key,"==",email]]),getRows("grades",[[key,"==",email]])
+  ]);
+  cache.classes=[];
+ }
+}
+function setTab(tab){activeTab=tab;renderTabs();renderPanel()}
+function renderTabs(){
+ const role=currentProfile.role;
+ let items=role==="admin"?[["home","الرئيسية"],["users","إدارة الحسابات"],["classes","الأقسام"],["students","التلاميذ"],["announcements","الإعلانات"],["attendance","الغياب"],["grades","النتائج"]]:
+ role==="teacher"?[["home","الرئيسية"],["students","التلاميذ"],["announcements","الإعلانات"],["attendance","الغياب"],["grades","النتائج"]]:
+ [["home","الرئيسية"],["announcements","الإعلانات"],["attendance","الغياب"],["grades","النتائج"]];
+ $("tabs").innerHTML=items.map(([id,label])=>`<button class="tab ${activeTab===id?"active":""}" data-tab="${id}">${label}</button>`).join("");
+ $("tabs").querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+}
+function renderStats(){
+ const values=[["الحسابات",cache.users.length],["الأقسام",cache.classes.length],["التلاميذ",cache.students.length],["الإعلانات",cache.announcements.length]];
+ $("stats").innerHTML=(currentProfile.role==="admin"?values:[["الأقسام",cache.classes.length],["التلاميذ",cache.students.length],["سجلات الغياب",cache.attendance.length],["النتائج",cache.grades.length]]).map(([l,n])=>`<div class="stat"><span>${l}</span><b>${n}</b></div>`).join("");
+}
+function panelCard(title,body){return `<section class="card"><h2 class="section">${title}</h2>${body}</section>`}
+function renderPanel(){
+ const role=currentProfile.role;
+ if(activeTab==="home"){
+  $("panel").innerHTML=`<div class="grid"><div class="col-8">${panelCard("مرحباً "+esc(currentUser.displayName||"بك"),`<p class="muted" style="line-height:2">أهلاً بك في المنصة الرقمية للمدرسة الابتدائية عائشة أم المؤمنين - بوسمغون. استخدم الأقسام أعلاه للوصول إلى الخدمات المتاحة حسب صلاحيتك.</p><div class="notice success">تم تسجيل الدخول بنجاح. صفتك الحالية: ${roleNames[role]}.</div>`)}</div><div class="col-4">${panelCard("آخر الإعلانات",announcementList(cache.announcements.slice(0,3)))}</div></div>`;
+ }else if(activeTab==="users"&&role==="admin"){
+  $("panel").innerHTML=panelCard("إدارة حسابات المستخدمين",`<p class="muted">اختر الصفة المناسبة لكل حساب. الحسابات الجديدة تظهر بصفة «بانتظار التفعيل».</p><div class="tablewrap"><table><thead><tr><th>الاسم</th><th>البريد الإلكتروني</th><th>الصلاحية</th><th>حفظ</th></tr></thead><tbody>${cache.users.map(u=>`<tr><td>${esc(u.name||"—")}</td><td>${esc(u.email)}</td><td><select class="inline-select" id="role-${u.id}">${Object.entries(roleNames).map(([v,l])=>`<option value="${v}" ${u.role===v?"selected":""}>${l}</option>`).join("")}</select></td><td><button class="btn small" data-role-save="${u.id}">حفظ</button></td></tr>`).join("")||`<tr><td colspan="4">لا توجد حسابات بعد.</td></tr>`}</tbody></table></div>`);
+  $("panel").querySelectorAll("[data-role-save]").forEach(b=>b.onclick=()=>changeRole(b.dataset.roleSave));
+ }else if(activeTab==="classes"&&role==="admin"){
+  $("panel").innerHTML=`<div class="grid"><div class="col-4">${panelCard("إضافة قسم",`<form id="classForm"><div class="field"><label>اسم القسم</label><input name="name" required placeholder="مثال: السنة الأولى ابتدائي"></div><div class="field"><label>المعلم المسؤول (البريد الإلكتروني)</label><input name="teacherEmail" type="email" placeholder="اختياري"></div><button class="btn block">إضافة القسم</button></form>`)}</div><div class="col-8">${panelCard("قائمة الأقسام",simpleTable(["القسم","بريد المعلم"],cache.classes.map(c=>[c.name,c.teacherEmail||"—"])))}</div></div>`;
+  $("classForm").onsubmit=addClass;
+ }else if(activeTab==="students"&&(role==="admin"||role==="teacher")){
+  const canAdd=role==="admin";
+  $("panel").innerHTML=`<div class="grid">${canAdd?`<div class="col-4">${panelCard("إضافة تلميذ",`<form id="studentForm"><div class="field"><label>الاسم الكامل</label><input name="name" required></div><div class="field"><label>القسم</label><select name="classId" required>${cache.classes.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join("")}</select></div><div class="field"><label>بريد الولي الإلكتروني</label><input name="parentEmail" type="email" placeholder="وليّ التلميذ"></div><div class="field"><label>بريد التلميذ (اختياري)</label><input name="studentEmail" type="email"></div><button class="btn block">حفظ التلميذ</button></form>`)}</div>`:""}<div class="${canAdd?"col-8":"col-12"}">${panelCard("قائمة التلاميذ",simpleTable(["الاسم","القسم","بريد الولي"],cache.students.map(s=>[s.name,className(s.classId),s.parentEmail||"—"])))}</div></div>`;
+  if(canAdd)$("studentForm").onsubmit=addStudent;
+ }else if(activeTab==="announcements"){
+  const canPost=role==="admin"||role==="teacher";
+  $("panel").innerHTML=`<div class="grid">${canPost?`<div class="col-4">${panelCard("نشر إعلان جديد",`<form id="announcementForm"><div class="field"><label>عنوان الإعلان</label><input name="title" required></div><div class="field"><label>نص الإعلان</label><textarea name="body" required></textarea></div><button class="btn block">نشر الإعلان</button></form>`)}</div>`:""}<div class="${canPost?"col-8":"col-12"}">${panelCard("إعلانات المؤسسة",announcementList(cache.announcements))}</div></div>`;
+  if(canPost)$("announcementForm").onsubmit=addAnnouncement;
+ }else if(activeTab==="attendance"&&(role==="admin"||role==="teacher")){
+  $("panel").innerHTML=`<div class="grid"><div class="col-4">${panelCard("تسجيل الغياب",`<form id="attendanceForm"><div class="field"><label>التلميذ</label><select name="studentId" required>${cache.students.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join("")}</select></div><div class="field"><label>التاريخ</label><input name="date" type="date" required value="${new Date().toISOString().slice(0,10)}"></div><div class="field"><label>الحالة</label><select name="status"><option value="غائب">غائب</option><option value="متأخر">متأخر</option><option value="مبرر">غياب مبرر</option></select></div><button class="btn block">حفظ السجل</button></form>`)}</div><div class="col-8">${panelCard("سجل الغياب",simpleTable(["التلميذ","التاريخ","الحالة"],cache.attendance.map(a=>[a.studentName,a.date,a.status])))}</div></div>`;
+  $("attendanceForm").onsubmit=addAttendance;
+ }else if(activeTab==="grades"&&(role==="admin"||role==="teacher")){
+  $("panel").innerHTML=`<div class="grid"><div class="col-4">${panelCard("إضافة نتيجة",`<form id="gradeForm"><div class="field"><label>التلميذ</label><select name="studentId" required>${cache.students.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join("")}</select></div><div class="field"><label>المادة</label><input name="subject" required></div><div class="field"><label>الفصل</label><select name="term"><option>الفصل الأول</option><option>الفصل الثاني</option><option>الفصل الثالث</option></select></div><div class="formgrid"><div class="field"><label>العلامة</label><input name="score" type="number" min="0" step="0.25" required></div><div class="field"><label>من</label><input name="maxScore" type="number" min="1" value="20" required></div></div><button class="btn block">حفظ النتيجة</button></form>`)}</div><div class="col-8">${panelCard("النتائج المسجلة",simpleTable(["التلميذ","المادة","الفصل","العلامة"],cache.grades.map(g=>[g.studentName,g.subject,g.term,`${g.score} / ${g.maxScore}`])))}</div></div>`;
+  $("gradeForm").onsubmit=addGrade;
+ }else if(activeTab==="attendance"||activeTab==="grades"){
+  const rows=activeTab==="attendance"?cache.attendance:cache.grades;
+  $("panel").innerHTML=panelCard(activeTab==="attendance"?"متابعة الغياب":"النتائج الدراسية",simpleTable(activeTab==="attendance"?["التلميذ","التاريخ","الحالة"]:["التلميذ","المادة","الفصل","العلامة"],rows.map(x=>activeTab==="attendance"?[x.studentName,x.date,x.status]:[x.studentName,x.subject,x.term,`${x.score} / ${x.maxScore}`])));
+ }else $("panel").innerHTML=panelCard("المعلومات",`<div class="empty">لا توجد بيانات لعرضها حالياً.</div>`);
+}
+function className(id){return cache.classes.find(c=>c.id===id)?.name||"—"}
+function simpleTable(headers,rows){return `<div class="tablewrap"><table><thead><tr>${headers.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(v=>`<td>${esc(v)}</td>`).join("")}</tr>`).join("")||`<tr><td colspan="${headers.length}">لا توجد بيانات بعد.</td></tr>`}</tbody></table></div>`}
+function announcementList(rows){return rows.length?rows.map(a=>`<div class="item"><strong>${esc(a.title)}</strong><p>${esc(a.body)}</p><small class="muted">${esc(a.authorName||"إدارة المؤسسة")} · ${fmt(a.createdAt)}</small></div>`).join(""):`<div class="empty">لا توجد إعلانات منشورة حالياً.</div>`}
+async function refresh(){await loadData();renderStats();renderTabs();renderPanel()}
+async function changeRole(uid){const role=$("role-"+uid).value;await updateDoc(doc(db,"users",uid),{role,updatedAt:serverTimestamp()});await refresh();alert("تم تحديث صلاحية الحساب.");}
+async function addClass(e){e.preventDefault();const f=new FormData(e.target);await addDoc(collection(db,"classes"),{name:f.get("name").trim(),teacherEmail:f.get("teacherEmail").trim().toLowerCase(),createdAt:serverTimestamp()});e.target.reset();await refresh();alert("تمت إضافة القسم.");}
+async function addStudent(e){e.preventDefault();const f=new FormData(e.target),cid=f.get("classId");const c=cache.classes.find(x=>x.id===cid);await addDoc(collection(db,"students"),{name:f.get("name").trim(),classId:cid,className:c?.name||"",parentEmail:f.get("parentEmail").trim().toLowerCase(),studentEmail:f.get("studentEmail").trim().toLowerCase(),teacherEmail:(c?.teacherEmail||"").toLowerCase(),createdAt:serverTimestamp()});e.target.reset();await refresh();alert("تمت إضافة التلميذ.");}
+async function addAnnouncement(e){e.preventDefault();const f=new FormData(e.target);await addDoc(collection(db,"announcements"),{title:f.get("title").trim(),body:f.get("body").trim(),authorUid:currentUser.uid,authorName:currentUser.displayName||currentUser.email,createdAt:serverTimestamp()});e.target.reset();await refresh();alert("تم نشر الإعلان.");}
+function studentFor(id){return cache.students.find(s=>s.id===id)}
+async function addAttendance(e){e.preventDefault();const f=new FormData(e.target),s=studentFor(f.get("studentId"));if(!s)return;await addDoc(collection(db,"attendance"),{studentId:s.id,studentName:s.name,classId:s.classId,parentEmail:s.parentEmail||"",studentEmail:s.studentEmail||"",teacherEmail:s.teacherEmail||"",date:f.get("date"),status:f.get("status"),createdBy:currentUser.uid,createdAt:serverTimestamp()});await refresh();alert("تم حفظ سجل الغياب.");}
+async function addGrade(e){e.preventDefault();const f=new FormData(e.target),s=studentFor(f.get("studentId"));if(!s)return;const score=Number(f.get("score")),maxScore=Number(f.get("maxScore"));if(!Number.isFinite(score)||!Number.isFinite(maxScore)||score<0||maxScore<=0||score>maxScore){alert("تحقق من العلامة: يجب أن تكون بين صفر والحد الأقصى.");return;}await addDoc(collection(db,"grades"),{studentId:s.id,studentName:s.name,classId:s.classId,parentEmail:s.parentEmail||"",studentEmail:s.studentEmail||"",teacherEmail:s.teacherEmail||"",subject:f.get("subject").trim(),term:f.get("term"),score:Number(f.get("score")),maxScore:Number(f.get("maxScore")),createdBy:currentUser.uid,createdAt:serverTimestamp()});await refresh();alert("تم حفظ النتيجة.");}
+$("loginBtn").onclick=async()=>{try{say("");$("loginBtn").disabled=true;await signInWithPopup(auth,provider)}catch(e){console.error(e);say(errorText(e),"error")}finally{$("loginBtn").disabled=false}};
+$("logoutBtn").onclick=()=>signOut(auth);
+function errorText(e){if(e.code==="auth/unauthorized-domain")return"هذا النطاق غير مصرح به في Firebase Authentication. أضفه إلى Authorized domains.";if(e.code==="permission-denied")return"رفضت قواعد Firestore العملية. تأكد من نشر ملف firestore.rules المرفق.";return"حدث خطأ: "+(e.message||e.code||"يرجى المحاولة لاحقاً.");}
+onAuthStateChanged(auth,async user=>{
+ currentUser=user;
+ if(!user){$("loginView").classList.remove("hidden");$("appView").classList.add("hidden");return;}
+ $("loginView").classList.add("hidden");$("appView").classList.remove("hidden");
+ $("userName").textContent=user.displayName||"مستخدم";$("userEmail").textContent=user.email||"";$("userPhoto").src=user.photoURL||"";
+ try{
+  const ref=doc(db,"users",user.uid),snap=await getDoc(ref);
+  let profile;
+  if(snap.exists()){profile=snap.data();if(isAdminEmail(user.email)&&profile.role!=="admin"){await updateDoc(ref,{role:"admin"});profile.role="admin";}}
+  else{profile={uid:user.uid,name:user.displayName||"",email:(user.email||"").toLowerCase(),photoURL:user.photoURL||"",role:isAdminEmail(user.email)?"admin":"pending",createdAt:serverTimestamp()};await setDoc(ref,profile);}
+  currentProfile=profile;$("userRole").textContent=roleNames[profile.role]||"بانتظار التفعيل";
+  if(profile.role==="pending"){$("pendingView").classList.remove("hidden");$("dashboard").classList.add("hidden");}
+  else{$("pendingView").classList.add("hidden");$("dashboard").classList.remove("hidden");activeTab="home";await refresh();}
+ }catch(e){console.error(e);$("dashboard").classList.add("hidden");$("pendingView").classList.remove("hidden");$("pendingView").innerHTML=`<h2 class="section">تعذر تحميل المنصة</h2><div class="notice error">${esc(errorText(e))}</div><p class="muted">راجع إعداد Firestore وقواعد الأمان المرفقة مع المشروع.</p>`;}
+});
+</script>
+</body>
+</html>
